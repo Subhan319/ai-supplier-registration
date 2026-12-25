@@ -1,6 +1,8 @@
 <h1 align="center">AI Supplier Registration</h1>
 <p align="center"><b>Suppliers upload their documents. AI fills in the form. People approve. Built on Oracle APEX.</b></p>
 
+<p align="center"><img src="assets/60-days-to-6-minutes.jpg" alt="Supplier registration: from 60 days to 6 minutes" width="900" /></p>
+
 <p align="center">
   <img src="https://img.shields.io/badge/Oracle%20APEX-26.2-F80000?style=for-the-badge&logo=oracle&logoColor=white" />
   <img src="https://img.shields.io/badge/Oracle%20Database-C74634?style=for-the-badge&logo=oracle&logoColor=white" />
@@ -9,13 +11,24 @@
   <img src="https://img.shields.io/badge/Oracle%20Fusion-ERP-16233D?style=for-the-badge" />
 </p>
 
-<p align="center"><a href="assets/video/supplier-registration-demo.mp4"><b>🎬 Watch the full video</b></a> &nbsp;·&nbsp; about 80 seconds, no sound</p>
+<p align="center"><a href="assets/video/supplier-registration-demo.mp4"><b>🎬 Watch the full video</b></a> &nbsp;·&nbsp; about 90 seconds, no sound · highlights below</p>
 
 <p align="center"><img src="assets/video/supplier-registration-demo.gif" alt="AI Supplier Registration demo" width="900" /></p>
 
 > This repository is a **showcase**: overview, screenshots and video. The application source code is not published.
 >
 > The pictures and the video are **demo screens**, redrawn to illustrate the workflow. Every company, person, number and document in them is made up.
+
+---
+
+## 🚀 The result: from 60 days to 6 minutes
+
+| | Before | Now |
+|---|---|---|
+| **Supplier registration** | **60 days** | **6 minutes** |
+| **Filling in the form** | Typed by hand | Pre-filled by AI, checked by the supplier |
+| **Checking documents** | Manual, after submission | Automatic, during upload |
+| **Finding differences** | Field by field | Listed for the reviewer |
 
 ---
 
@@ -114,7 +127,7 @@ flowchart LR
 
 | For | Benefit |
 |---|---|
-| **Suppliers** | Less typing, and mistakes are found before submitting |
+| **Suppliers** | Registration in 6 minutes instead of 60 days, less typing, and mistakes are found before submitting |
 | **Reviewers** | Go straight to the differences instead of comparing every field |
 | **Procurement** | One view of registrations, qualifications and their status |
 | **Audit** | A record of who did what, and when |
