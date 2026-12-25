@@ -8,10 +8,13 @@
   <img src="https://img.shields.io/badge/Oracle%20Database-C74634?style=for-the-badge&logo=oracle&logoColor=white" />
   <img src="https://img.shields.io/badge/n8n-EA4B71?style=for-the-badge&logo=n8n&logoColor=white" />
   <img src="https://img.shields.io/badge/Azure%20OpenAI-10B981?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Oracle%20Process%20Automation-OPA-C74634?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Oracle%20Integration%20Cloud-OIC-C74634?style=for-the-badge" />
   <img src="https://img.shields.io/badge/Oracle%20Fusion-ERP-16233D?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/OCI-Virtual%20Machine-F80000?style=for-the-badge" />
 </p>
 
-<p align="center"><a href="assets/video/supplier-registration-demo.mp4"><b>🎬 Watch the full video</b></a> &nbsp;·&nbsp; about 90 seconds, no sound · highlights below</p>
+<p align="center"><a href="assets/video/supplier-registration-demo.mp4"><b>🎬 Watch the full video</b></a> &nbsp;·&nbsp; about 100 seconds, no sound · highlights below</p>
 
 <p align="center"><img src="assets/video/supplier-registration-demo.gif" alt="AI Supplier Registration demo" width="900" /></p>
 
@@ -36,7 +39,7 @@
 
 Registering a supplier usually means long forms and a lot of checking. The supplier types details that are already printed on a license, a tax certificate and a bank letter. A reviewer then compares each value with the documents by hand.
 
-**AI Supplier Registration** reads the documents first. It fills in the form, checks the documents while the supplier is still there, and gives the reviewer a clear list of differences. The decision always stays with a person.
+**AI Supplier Registration** reads the documents first. It fills in the form, checks the documents while the supplier is still there, and gives the reviewer feedback, a recommendation and a clear list of differences. After a person approves, the approved supplier is created in Oracle Fusion automatically.
 
 ---
 
@@ -46,7 +49,7 @@ Registering a supplier usually means long forms and a lot of checking. The suppl
 |---|---|---|
 | **1. Supplier Registration** | New suppliers | Upload documents, check the details AI filled in, choose work categories, submit |
 | **2. Supplier Pre-Qualification** | Suppliers already in the ERP | Request new work categories without registering again |
-| **3. Control Center** | Business users | See every registration, review the AI findings, approve or reject |
+| **3. Control Center** | Business users | See every registration, read the AI feedback and recommendation, follow each approval |
 
 ---
 
@@ -56,23 +59,26 @@ Registering a supplier usually means long forms and a lot of checking. The suppl
 flowchart LR
     A["🏢 New supplier"] --> B["📝 Supplier<br/>Registration"]
     C["🔁 Existing supplier"] --> D["📋 Pre-Qualification"]
-    B --> E["📎 Document checks<br/>n8n workflows"]
+    B --> E
     D --> E
-    E --> F["🤖 AI reads the documents<br/>and suggests categories"]
-    F --> G["✍️ Supplier checks<br/>and submits"]
-    G --> H["🔍 AI compares the form<br/>with the documents"]
-    H --> I["🧑‍💼 Control Center<br/>review"]
-    I -->|"approved"| J["🏢 Oracle Fusion"]
-    I -->|"rejected"| K["✋ Closed with a reason"]
+    subgraph VM["☁️ n8n on an OCI virtual machine"]
+        E["📎 Read and check<br/>the documents"] --> F["🤖 AI review bot<br/>score · feedback · recommendation"]
+    end
+    F --> G{"🧑‍💼 Approval<br/>Oracle Process<br/>Automation (OPA)"}
+    G -->|"approved"| H["🔗 Oracle Integration<br/>Cloud (OIC)"]
+    G -->|"rejected"| I["✋ Closed with a reason"]
+    H --> J["✅ Approved Supplier List<br/>in Oracle Fusion"]
 ```
 
 1. **The supplier signs in** with a one-time e-mail code. Existing suppliers use single sign-on.
 2. **Documents are checked on upload**: right type, readable and in date.
-3. **AI fills in the form** from the license, tax certificate, bank letter and business card.
-4. **AI suggests work categories** that fit the licensed activities, and reads the experience references.
-5. **The supplier checks everything** and submits.
-6. **A second AI review** compares the form with the documents and gives a data quality score.
-7. **A reviewer decides** in the Control Center.
+3. **AI fills in the form** and suggests work categories. The supplier checks everything and submits.
+4. **The AI review bot analyzes the documents**, compares them with the form, and gives a score, feedback and a recommendation.
+5. **A person approves or rejects** in Oracle Process Automation (OPA), with the AI findings at hand.
+6. **After approval, Oracle Integration Cloud (OIC)** connects to Oracle Fusion.
+7. **The approved supplier is created** in the Approved Supplier List in Oracle Fusion.
+
+<p align="center"><img src="assets/approval-flow.jpg" alt="AI review bot, OPA approval, OIC integration and Oracle Fusion Approved Supplier List" width="900" /></p>
 
 ---
 
@@ -93,7 +99,16 @@ flowchart LR
 - Reads client, title, value and dates from contracts, award letters and completion certificates
 - Points to the exact detail that needs fixing
 
-### 🔍 AI review for the reviewer
+### 🔍 AI feedback and recommendation
+- The bot analyzes the documents and writes its feedback for the reviewer
+- It recommends one of three outcomes, based on the data quality score:
+
+| Score | Recommendation |
+|---|---|
+| 90–100 | **Highly Recommended** |
+| 85–89 | **Recommended** |
+| Below 85 | **Not Recommended** |
+
 - Form and document values side by side
 - A score out of 100, where each different finding counts once
 - Small spelling and legal-suffix differences are not counted as errors
@@ -103,8 +118,10 @@ flowchart LR
 - Registration queue, qualifications, compliance and activity monitor
 - User access with roles and end dates
 
-### 🤖 Approved Supplier List agent
-- Creates approved supplier list entries in Oracle Fusion
+### ✅ Approval and Oracle Fusion
+- Approval runs in **Oracle Process Automation (OPA)**
+- **Oracle Integration Cloud (OIC)** connects the approved request to Oracle Fusion
+- The supplier is added to the **Approved Supplier List** for the approved work categories
 - **Dry run** mode checks every step without changing anything
 
 ---
@@ -116,7 +133,7 @@ flowchart LR
 | **Wrong or expired document** | It is refused on upload, with the reason |
 | **Bank letter written by the supplier** | The issuer is checked; unclear cases go to a person |
 | **AI reads a value wrongly** | The supplier checks the form, then a second review compares it with the documents |
-| **AI makes the decision** | It cannot. AI advises, a reviewer approves or rejects |
+| **AI makes the decision** | It cannot. AI recommends, a person approves or rejects in OPA |
 | **Data read in transit** | Sensitive details are encrypted in the browser before they are sent |
 | **Documents in log files** | Failed readings are logged with the reason, never with the document |
 | **Too much access** | One-time codes, single sign-on, roles and access end dates |
@@ -186,9 +203,11 @@ flowchart LR
 |---|---|
 | Applications | Oracle APEX 26.2, JavaScript, CSS |
 | Business logic | PL/SQL packages in Oracle Database |
-| Workflows | n8n |
+| AI workflows | n8n, deployed on an Oracle Cloud Infrastructure (OCI) virtual machine |
+| Approval | Oracle Process Automation (OPA) |
+| Integration | Oracle Integration Cloud (OIC) |
 | AI | Document analysis service and Azure OpenAI |
-| ERP | Oracle Fusion |
+| ERP | Oracle Fusion, Approved Supplier List |
 | Sign-in | One-time e-mail code for new suppliers, single sign-on for existing suppliers and business users |
 
 ---
