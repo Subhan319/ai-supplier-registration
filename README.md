@@ -1,5 +1,5 @@
 <h1 align="center">AI Supplier Registration</h1>
-<p align="center"><b>Suppliers upload their documents. AI fills in the form. People approve. Built on Oracle APEX.</b></p>
+<p align="center"><b>An enterprise application built with Oracle APEX.</b><br/>Suppliers upload their documents. AI fills in the form. People approve.</p>
 
 <p align="center"><img src="assets/60-days-to-6-minutes.jpg" alt="Supplier registration: from 60 days to 6 minutes" width="900" /></p>
 
@@ -40,6 +40,23 @@
 Registering a supplier usually means long forms and a lot of checking. The supplier types details that are already printed on a license, a tax certificate and a bank letter. A reviewer then compares each value with the documents by hand.
 
 **AI Supplier Registration** reads the documents first. It fills in the form, checks the documents while the supplier is still there, and gives the reviewer feedback, a recommendation and a clear list of differences. After a person approves, the approved supplier is created in Oracle Fusion automatically.
+
+---
+
+## 🅰️ Built with Oracle APEX
+
+All three applications are built in **Oracle APEX**, Oracle's low-code platform. APEX provides the pages, security and sessions; PL/SQL, JavaScript and CSS add the custom experience.
+
+| What I needed | How it is done in APEX |
+|---|---|
+| **A guided registration form** | One page with a step-by-step flow, updated without reloading |
+| **Sign-in for new suppliers** | Custom authentication scheme with a one-time e-mail code |
+| **Sign-in for business users** | Single sign-on through APEX social sign-in |
+| **Access by role** | APEX authorization schemes backed by PL/SQL |
+| **AI results on the page** | Ajax callbacks that call PL/SQL and the n8n workflows |
+| **Data kept safe until submit** | APEX collections hold the supplier's answers and files |
+| **A modern look, also on phones** | Universal Theme with custom CSS and JavaScript |
+| **Protection in the browser** | Content Security Policy and encrypted uploads |
 
 ---
 
@@ -212,6 +229,22 @@ flowchart LR
 
 ---
 
+## 🎓 Skills shown in this project
+
+| Area | Skills |
+|---|---|
+| **Oracle APEX** | Multi-app design, custom authentication, authorization, Ajax callbacks, responsive pages |
+| **Database** | PL/SQL packages, JSON processing |
+| **Front end** | JavaScript, CSS, step-by-step user experience |
+| **AI** | Document reading, data extraction, prompt rules, scoring and recommendations |
+| **Automation** | n8n workflows on an OCI virtual machine |
+| **Oracle Cloud** | Approval with OPA, integration with OIC, Oracle Fusion suppliers |
+| **Security** | One-time codes, single sign-on, encryption, audit history |
+
+---
+
 ## 👤 Author
 
-[Subhan319](https://github.com/Subhan319)
+**[Subhan319](https://github.com/Subhan319)** · Oracle APEX, AI automation and Oracle Fusion integration
+
+Do you have a question about this project, or a similar idea? I am happy to talk about it.
